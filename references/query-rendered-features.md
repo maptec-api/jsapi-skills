@@ -1,6 +1,73 @@
 # queryRenderedFeatures 渲染要素查询参考
 
-当用户要求点击拾取地图要素、框选要素、查询当前视口内可见要素，或限定图层/覆盖物查询时，使用本参考。
+当用户要求点击拾取地图要素、框选要素、查询当前视口内可见要素，限定图层/覆盖物查询，或通过 **`map.pick`** 拾取覆盖物实例并按 ID 更新样式时，使用本参考。
+
+## map.pick 覆盖物拾取
+
+`map.pick` 在地图画布像素坐标处拾取**覆盖物实例**（及 GeoJSON/Circle 聚合簇），返回 `{ object, id?, cluster? }`。与 `queryRenderedFeatures` 不同：前者面向 Overlay 批量项的高亮/编辑，后者面向样式图层或已确认 `overlays` 列表的 GeoJSON 式要素查询。
+
+已确认签名：
+
+```ts
+map.pick(windowPosition, width?, height?)
+```
+
+- `windowPosition`：`[x, y]` 或 `{ x, y }`，相对地图画布左上角；点击场景优先使用 `event.point`。
+- `width` / `height`：拾取窗口像素尺寸，默认 `3`；目标较细时可适当增大（如 `7`）。
+- 返回值：`undefined` 表示未命中；`object` 为 Overlay/Marker 等实例；`id` 为业务项 ID 或聚合簇 ID；`cluster: true` 表示命中聚合簇。
+
+```js
+let selection;
+
+const onMapClick = (event) => {
+  const picked = map.pick(event.point, 7, 7);
+
+  if (
+    picked?.object === clusteredGeoJSONOverlay &&
+    typeof picked.id === "number" &&
+    picked.cluster
+  ) {
+    const center = map.unproject(event.point);
+    clusteredGeoJSONOverlay
+      .getClusterExpansionZoom(picked.id)
+      .then((zoom) => map.easeTo({ center, zoom }))
+      .catch(console.error);
+    return;
+  }
+
+  if (!picked) {
+    if (selection) {
+      applyNormalStyle(selection.overlay, selection.id);
+      selection = undefined;
+    }
+    return;
+  }
+
+  if (selection) {
+    applyNormalStyle(selection.overlay, selection.id);
+  }
+  applySelectedStyle(picked.object, picked.id);
+  selection = { overlay: picked.object, id: picked.id };
+};
+
+map.on("click", onMapClick);
+```
+
+拾取后按类型更新单项样式（`id` 来自 `pick` 返回值）：
+
+| 覆盖物 | 典型更新 API |
+| --- | --- |
+| `PointOverlay` | `overlay.updateItem({ id, fillColor, size, ... })` |
+| `Polyline3DOverlay` | `overlay.updateItem({ id, strokeColor, strokeWidth, ... })` |
+| `PulseLinkOverlay` | `overlay.updateItem({ id, start?, end?, properties? })`；线色与脉冲用覆盖物级 `lineColors`、`pulseColors` 或样式回调，不要放进 `updateItem` |
+| `IconOverlay` | `overlay.updateItem({ id, iconImage, textColor, ... })` |
+| `CircleOverlay` | `overlay.updateItem({ id, fillColor, ... })` |
+| `HexagonOverlay` | `overlay.updateItem({ id, topColor, sideColor, ... })` |
+| `GeoJSONOverlay` | 按要素更新样式字段（见 overlay 文档） |
+
+`Marker`、`Popup` 等也可被 `pick` 命中；样式通常通过 DOM/CSS 或实例属性调整，不要假设所有 Overlay 都支持 `updateItem`。
+
+清理阶段：`map.off("click", onMapClick)`，并重置已高亮项。
 
 ## 查询边界
 
@@ -108,8 +175,10 @@ function cleanup() {
 
 ## Agent 规则
 
+- 需要**高亮或编辑单个覆盖物 batch 项**时优先 `map.pick` + `updateItem`；需要**样式图层要素列表或框选 GeoJSON 要素**时用 `queryRenderedFeatures`。
 - 像素查询参数不能使用 `[lng, lat]`。
 - 点击查询优先使用地图事件的 `event.point`，不要自行把经纬度当像素。
+- `map.pick` 的 `id` 必须原样传给对应 `updateItem`，不要自行换算为数组下标，除非 reference 明确说明。
 - 同时传入 `overlays` 和 `layers` 时明确说明 `layers` 会被忽略。
 - 全视口查询必须考虑结果上限、去重和空结果。
 - `layers` 和 `filter` 中的图层 ID、属性名和值必须来自当前样式或业务数据定义。

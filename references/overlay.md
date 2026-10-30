@@ -2,7 +2,7 @@
 
 当用户要求绘制点、线、圆、多边形、范围、区域、业务面、GeoJSON 数据层，或要求矢量覆盖物样式配置、数据绑定、事件绑定时，使用本参考。
 
-Circle 波纹、雷达、阴影、发光和聚合读取 `references/circle-effects.md`；批量图标读取 `references/icon-overlay.md`；三维棱柱、二维/三维热力、蜂窝和遮罩读取 `references/visualization-overlays.md`；复杂渲染查询读取 `references/query-rendered-features.md`。
+Circle 波纹、雷达、阴影、发光和聚合读取 `references/circle-effects.md`；批量图标读取 `references/icon-overlay.md`；三维棱柱、二维/三维热力、蜂窝和遮罩读取 `references/visualization-overlays.md`；海量纯色圆点、OD 飞线、空间三维折线读取 `references/overlay-advanced.md`；复杂渲染查询读取 `references/query-rendered-features.md`。
 
 ## 能力范围
 
@@ -295,6 +295,11 @@ map.fitBounds([
 - 路径、轨迹、连接线：`PolylineOverlay`
 - 区域、围栏、行政边界：`PolygonOverlay`
 - 大量点线面、聚合、按属性设置样式：`GeoJSONOverlay`
+- 十万级纯色圆点（无自定义图标）：`PointOverlay`，读取 `references/overlay-advanced.md`
+- OD 飞线、脉冲链路：`PulseLinkOverlay`，读取 `references/overlay-advanced.md`
+- 带标高的空间折线：`Polyline3DOverlay`，读取 `references/overlay-advanced.md`
+- 自定义图标点层：读取 `references/icon-overlay.md`
+- 热力、棱柱、蜂窝、区域遮罩：读取 `references/visualization-overlays.md`
 
 ## 注意事项
 

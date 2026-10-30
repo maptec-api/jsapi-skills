@@ -1,6 +1,6 @@
 # 高级可视化覆盖物参考
 
-当用户要求批量图标以外的高级二维/三维数据可视化时，使用本参考。本文件覆盖 `PrismOverlay`、`HeatmapOverlay`、`Heatmap3DOverlay`、`HexagonOverlay` 和 `MaskOverlay`。
+当用户要求批量图标以外的高级二维/三维数据可视化时，使用本参考。本文件覆盖 `PrismOverlay`、`HeatmapOverlay`、`Heatmap3DOverlay`、`HexagonOverlay` 和 `MaskOverlay`。海量纯色圆点、OD 飞线与空间三维折线见 `references/overlay-advanced.md`，不在此重复。
 
 ## 选型
 

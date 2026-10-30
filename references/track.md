@@ -4,7 +4,7 @@
 
 ## 能力范围
 
-`maptec-js` 已公开导出以下动画能力：
+`@maptec/maptec-js` 已公开导出以下动画能力：
 
 - `Maptec.AnimationManager`
 - `Maptec.AnimationKeyFrameTrack`

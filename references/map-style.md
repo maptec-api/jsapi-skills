@@ -8,7 +8,7 @@
 - 运行时通过 `map.setStyle(styleID)` 切换地图样式。
 - 增加自定义按钮、开关或业务 UI 触发样式切换。
 - 切换前保存地图中心点、缩放、旋转、倾斜等视图状态，切换后恢复。
-- 在 maptec-js test 分支使用已确认的 `traffic_dark`、`traffic_light` TMC 样式。
+- 使用当前 `@maptec/maptec-js` 发行版与目标环境已确认的 `traffic_dark`、`traffic_light` TMC 样式。
 
 ## 样式配置
 
@@ -38,7 +38,7 @@ const map = new Maptec.Map({
 
 ## 运行时切换
 
-`maptec-js` 的 `Map` 类公开了 `setStyle(styleID)`。切换前保存视角，切换后使用 `jumpTo` 恢复。
+`@maptec/maptec-js` 的 `Map` 类公开了 `setStyle(styleID)`。切换前保存视角，切换后使用 `jumpTo` 恢复。
 
 ```js
 function switchMapStyle(map, styleID) {
@@ -60,7 +60,7 @@ function switchMapStyle(map, styleID) {
 
 ## TMC 交通底图
 
-maptec-js test 分支已确认以下样式 ID：
+在已对接的 Maptec 环境中，以下 TMC 样式 ID 常用且已在 Skill 中确认：
 
 - `traffic_dark`：交通暗色样式。
 - `traffic_light`：交通亮色样式。
@@ -78,7 +78,7 @@ function setTrafficTheme(theme) {
 }
 ```
 
-这两个 ID 的确认基线是 test 分支。接入其他部署环境前应确认样式资源、API Key 权限和交通数据授权；环境不支持时展示明确错误或回退到已配置的普通样式。
+不同部署环境或 SDK 版本未必都提供这两个 ID。接入前应向样式配置或官方文档确认；环境不支持时展示明确错误或回退到已配置的普通样式，并校验 API Key 与交通数据授权。
 
 ## 按钮切换模板
 
@@ -136,7 +136,7 @@ function restoreOverlays() {
 
 - 不要把覆盖物颜色变化当作底图样式切换。
 - 不要硬编码未知 `style_id`。
-- `traffic_dark`、`traffic_light` 只按 test 分支确认；其他环境必须重新验证。
+- `traffic_dark`、`traffic_light` 仅在当前环境与 SDK 版本验证通过后再使用；换环境或升级 `@maptec/maptec-js` 后应重新验证。
 - 不要为了切换样式丢失用户当前视角。
 - 切换底图样式后关注自定义图标、业务图层和覆盖物是否需要恢复。
 

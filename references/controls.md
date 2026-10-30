@@ -138,7 +138,7 @@ Options:
 
 ## Business Locate Button
 
-`maptec-js/src/index.ts` 未公开导出 `GeolocateControl`。如果产品需要定位按钮，用浏览器定位能力实现业务按钮，再移动地图并添加或更新 Marker。
+`@maptec/maptec-js` 未公开导出 `GeolocateControl`。如果产品需要定位按钮，用浏览器定位能力实现业务按钮，再移动地图并添加或更新 Marker。
 
 ```js
 const locateButton = document.createElement("button");

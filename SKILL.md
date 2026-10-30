@@ -13,8 +13,11 @@ description: 为 AI Agent 提供 MAPTEC JSAPI 服务能力的 Skill 集合，支
 
 ### Script 接入
 
+通过 [unpkg](https://unpkg.com) 加载已发布的 `@maptec/maptec-js`（与 `npm i @maptec/maptec-js` 一样默认跟 registry 最新版；生产环境可在 URL 或 `package.json` 中固定版本号）：
+
 ```html
-<script src="https://test-lbs.maptec.com/demo/lib/Maptec-dev.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/@maptec/maptec-js/maptec.css">
+<script src="https://unpkg.com/@maptec/maptec-js"></script>
 ```
 
 Script 加载完成后，通过全局对象 `Maptec` 使用 JSAPI。
@@ -51,9 +54,9 @@ npm ls @maptec/maptec-js
 | Marker | 面向业务可视化场景，支持 Marker 覆盖物 | “在点击位置增加Marker点” |
 | 矢量覆盖物 | 支持点、线、圆、多边形和 GeoJSON；支持 Circle 波纹、雷达、阴影、发光与聚合 | “在地图上绘制雷达扫描点并对密集点聚合” |
 | 批量图标 | 支持 IconOverlay 图标、文字、碰撞避让和点聚合 | “批量展示站点图标和名称” |
-| 高级可视化 | 支持三维棱柱、二维/三维热力、三维蜂窝和区域遮罩 | “把订单密度展示成三维热力图” |
+| 高级可视化 | 支持三维棱柱、二维/三维热力、三维蜂窝、区域遮罩、海量圆点、OD 飞线与空间三维折线 | “把订单密度展示成三维热力图”“画 OD 飞线” |
 | 覆盖物管理 | 支持统一显隐、按 ID 查询、批量添加/移除和清空 | “隐藏全部业务覆盖物并按 ID 恢复一个图层” |
-| 渲染要素查询 | 支持点击、框选和全视口查询当前可见要素 | “框选并列出当前区域内的 POI” |
+| 渲染要素查询 | 支持点击、框选和全视口查询当前可见要素；支持 `map.pick` 拾取覆盖物并按 ID 更新样式 | “框选并列出当前区域内的 POI”“点击圆点高亮所选海量点” |
 | 自定义图层 | 支持自定义 WebGL/Three.js 图层和三维模型 | “在地图上加载带阴影的 GLTF 模型” |
 | 信息窗口 | 面向业务可视化场景，支持信息窗口覆盖物 | “点击地图增加一个信息窗口展示当前位置经纬度” |
 | 轨迹动画 | 面向动态轨迹可视化场景，支持关键帧轨迹、行驶轨迹增长、图标沿线移动、车头自动朝向、视角跟随 | “让小车图标沿路线移动”“实现轨迹回放并支持暂停、继续、停止” |
@@ -76,8 +79,9 @@ npm ls @maptec/maptec-js
 - **矢量覆盖物**：`references/overlay.md`；Circle 波纹、雷达、阴影、发光或聚合读取 `references/circle-effects.md`。
 - **批量图标**：`references/icon-overlay.md`。
 - **三维棱柱、二维/三维热力、三维蜂窝、区域遮罩**：`references/visualization-overlays.md`。
+- **海量纯色圆点、OD 飞线脉冲、空间三维折线**：`references/overlay-advanced.md`（仅上述三类；批量图标仍读 `icon-overlay.md`，热力/棱柱/蜂窝/遮罩仍读 `visualization-overlays.md`，同一需求不要重复读取多份高级可视化文档）。
 - **覆盖物统一管理**：`references/overlay-manager.md`。
-- **点击、框选或全视口渲染要素查询**：`references/query-rendered-features.md`。
+- **点击、框选或全视口渲染要素查询 / 覆盖物拾取**：`references/query-rendered-features.md`（`queryRenderedFeatures` 与 `map.pick` + `updateItem`）。
 - **自定义 WebGL / Three.js 图层**：`references/custom-layer.md`。
 - **信息窗口**：`references/popup.md`。
 - **轨迹动画**：`references/track.md`；如果轨迹来自真实道路，先读取 `references/routing.md`。
@@ -101,9 +105,9 @@ npm ls @maptec/maptec-js
    - 矢量覆盖物：`Maptec.CircleOverlay`、`Maptec.PolylineOverlay`、`Maptec.PolygonOverlay`、`Maptec.GeoJSONOverlay`
    - Circle 特效：`Maptec.CircleOverlayType.Wave`、`Maptec.CircleOverlayType.RadarScan`、阴影、发光和聚合参数
    - 批量图标：`Maptec.IconOverlay`
-   - 高级可视化：`Maptec.PrismOverlay`、`Maptec.HeatmapOverlay`、`Maptec.Heatmap3DOverlay`、`Maptec.HexagonOverlay`、`Maptec.MaskOverlay`
+   - 高级可视化：`Maptec.PrismOverlay`、`Maptec.HeatmapOverlay`、`Maptec.Heatmap3DOverlay`、`Maptec.HexagonOverlay`、`Maptec.MaskOverlay`、`Maptec.PointOverlay`、`Maptec.PulseLinkOverlay`、`Maptec.Polyline3DOverlay`
    - 覆盖物管理：`map.overlayManager`、`map.addOverlay/removeOverlay`、按 ID 查询与 `removeAll`
-   - 渲染要素查询：`map.queryRenderedFeatures(pointOrBox?, options?)`
+   - 渲染要素查询与覆盖物拾取：`map.queryRenderedFeatures(pointOrBox?, options?)`；`map.pick(windowPosition, width?, height?)` 与各 Overlay 的 `updateItem`
    - 自定义图层：`map.addCustomLayer/removeCustomLayer`、`Maptec.MercatorCoordinate`
    - 信息窗口：`Maptec.Popup`
    - 轨迹动画：`PointKeyFrameTrack`、`PolylineKeyFrameTrack`、`CameraKeyFrameTrack`、`CameraOrbitKeyFrameTrack`
@@ -133,9 +137,10 @@ npm ls @maptec/maptec-js
 - Marker、Popup 和所有公开 Overlay 通过 `map.addOverlay(overlay)` 添加，通过 `map.removeOverlay(overlay)` 或对应销毁方法清理；需要统一显隐、按 ID 查询或清空时使用 `map.overlayManager`。
 - Circle 波纹、雷达和聚合只在 `unit: "pixels"` 时生效；表示实际地理范围时必须使用 `unit: "meters"`。
 - `queryRenderedFeatures({overlays})` 当前只确认支持 `GeoJSONOverlay`、`CircleOverlay`、`PolylineOverlay`、`PolygonOverlay`；不能把其他高级 Overlay 直接传入。
+- `map.pick` 使用画布像素坐标；返回的 `object`/`id` 用于 `updateItem` 或聚合展开（`getClusterExpansionZoom` 等），不要与 `queryRenderedFeatures` 的 GeoJSON 要素结果混用。
 - 底图 `map.language` 与 PlaceSearch/Geocode/Driving 的服务返回语言是不同作用域，不能混为一个设置。
 - 自定义图层必须提供唯一 ID、`type: "custom"`、`render` 和资源清理；经纬度转模型世界坐标使用 `Maptec.MercatorCoordinate`。
-- TMC 样式 `traffic_dark`、`traffic_light` 以 maptec-js test 分支为确认基线；其他部署环境仍需确认样式可用性和授权。
+- TMC 样式 `traffic_dark`、`traffic_light` 以当前 `@maptec/maptec-js` npm 发行版与项目已配置的样式环境为准；接入前仍需确认 API Key 权限、交通数据授权及目标环境是否提供这两个样式 ID。
 - 控件通过 `map.addControl(control, position?)` 添加，通过 `map.removeControl(control)` 清理。
 - 事件订阅必须保存订阅对象或 listener 引用，并在清理阶段取消。
 - 地图加载后再添加依赖地图资源的控件、Marker、矢量覆盖物、信息窗口、检索结果、路线结果和动画对象。
@@ -143,7 +148,7 @@ npm ls @maptec/maptec-js
 - 绘制 Marker、Popup、基础/高级 Overlay、POI 检索结果或路线结果后，必须根据所有可见地理元素计算 bounds，并调用 `map.fitBounds(bounds, { padding, maxZoom? })` 进行视图适配；单点或小范围场景可使用 `map.easeTo/jumpTo` 设置中心和合适 zoom。
 - “所有/尽可能多”的 POI 检索必须说明分页和前端上限，不要补造缺失结果。
 - 样式切换使用 `map.setStyle(styleID)`；定位按钮使用浏览器 `navigator.geolocation` 加自定义业务按钮，不要编造内置定位控件类。
-- 未在 `maptec-js/src/index.ts` 公开导出或源码中确认的能力，统一标记为需确认。
+- 未在 `@maptec/maptec-js` 公开 API（包导出与 `Maptec.d.ts`）或本 Skill reference 中确认的能力，统一标记为需确认。
 
 ## 语言自适应
 

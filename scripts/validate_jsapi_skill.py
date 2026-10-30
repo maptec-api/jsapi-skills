@@ -44,6 +44,8 @@ REQUIRED_CAPABILITY_REFERENCES = {
     ],
     "references/query-rendered-features.md": [
         "map.queryRenderedFeatures",
+        "map.pick",
+        "updateItem",
         "overlays",
         "layers",
     ],
@@ -53,6 +55,11 @@ REQUIRED_CAPABILITY_REFERENCES = {
         "Maptec.Heatmap3DOverlay",
         "Maptec.HexagonOverlay",
         "Maptec.MaskOverlay",
+    ],
+    "references/overlay-advanced.md": [
+        "Maptec.PointOverlay",
+        "Maptec.PulseLinkOverlay",
+        "Maptec.Polyline3DOverlay",
     ],
     "references/custom-layer.md": [
         "map.addCustomLayer",
