@@ -199,7 +199,7 @@ Maptec.apiKey = "YOUR_MAPTEC_KEY";
 
 const map = new Maptec.Map({
   container: "map",
-  style: "https://test-api.maptec.com/maps/v1/styles?style_id=style_00001",
+  style: "light",
   center: [100.5018, 13.7563],
   zoom: 6
 });
