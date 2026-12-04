@@ -6,6 +6,14 @@
 
 `jsapi-skills` 把 Maptec JSAPI 能力整理成结构化文档，供 AI Agent 进行能力归类、API 选型、参数约束、生命周期清理和代码生成。核心入口是 `SKILL.md`，各项能力的详细规则在 `references/` 目录下。海量圆点、OD 飞线与空间三维折线见 [overlay-advanced.md](references/overlay-advanced.md)；其余高级覆盖物见各分专题（如 `icon-overlay.md`、`visualization-overlays.md`）。
 
+## 合规使用说明（Compliance Guidelines）
+
+1. 当前 Maptec JSAPI 正式开放的地图服务区域为新加坡，其他地区以 Maptec 开放平台公布的服务范围为准。
+2. 开发者及 AI Agent 应在已开放的服务区域及授权范围内使用地图服务，并遵守地图应用发布地及目标市场适用的地图管理、地理信息安全等法律法规。
+3. 不得擅自修改依法应当保留的地图要素、移除必要的版权标识或超出授权范围使用地图数据。
+4. 涉及个人信息处理的，应遵守适用的个人信息保护法律法规，不得泄露私密凭证或绕过服务访问限制。
+5. 本 Skill 的开源许可不构成对底层地图数据及 API 服务的额外授权。
+
 ## 功能列表
 
 | 能力 | 说明 | 用户示例 |
