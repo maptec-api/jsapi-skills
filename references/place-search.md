@@ -5,7 +5,7 @@
 | 用户需求 | 优先实现 |
 |---|---|
 | “搜索新加坡所有咖啡馆并标注在地图上” | `PlaceSearch.search`，`keyword`/`type: "Cafe"`，分页，Marker 渲染 |
-| “乌节路附近的餐厅” | 先地理编码乌节路，再 `searchNearby`，`types: "Restaurant"` |
+| “乌节路附近的餐厅” | `searchNearby`：`locationLimit.center` 可用已知坐标；仅有路名时可 `search("Orchard Road")` 取首点作中心，再 `types: "Restaurant"` |
 | “搜索某个地点详情” | 先搜索获得 `placeId`，再详情检索 |
 | “搜索框输入建议” | `suggest` / autocomplete 能力 |
 
@@ -405,6 +405,7 @@ placeSearch.getPlaceDetails({
 
 ## Agent 规则
 
+- 在地图上**搜索、标注、列出**具名 POI（地标、商场、景点、品牌、机场等）时，必须使用本文件的 `PlaceSearch.search` / `searchNearby`，不要用 `Geocode.getLocation` 代替 POI 检索。
 - 真实 POI 必须来自 `Maptec.PlaceSearch` 返回结果，不要伪造咖啡馆、餐厅、酒店、地址或坐标。
 - 关键词检索和类型检索使用 `search(keyword, options, callback)`；周边检索使用 `searchNearby(options, callback)`。
 - “全部”“尽可能多”等需求必须说明分页、前端渲染上限和 `nextPageToken` 限制。

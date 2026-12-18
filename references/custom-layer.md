@@ -1,6 +1,6 @@
 # 自定义 WebGL 与 Three.js 图层参考
 
-当用户要求在 Maptec 地图中绘制自定义 WebGL 内容、加载 GLTF/GLB 三维模型或接入 Three.js 渲染时，使用本参考。这是高级能力，应优先使用内置 Overlay；只有内置能力无法表达需求时才使用自定义图层。
+当用户要求在 Maptec 地图中绘制自定义 WebGL 内容或接入 Three.js 渲染时，使用本参考。普通 glTF/GLB 加载与批量实例优先见 `references/model-overlay.md`。这是高级能力，应优先使用内置 Overlay；只有内置能力无法表达需求时才使用自定义图层。
 
 ## 已确认接口
 

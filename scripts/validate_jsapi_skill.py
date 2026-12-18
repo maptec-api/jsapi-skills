@@ -30,6 +30,9 @@ REAL_KEY_PATTERNS = [
 ]
 
 REQUIRED_CAPABILITY_REFERENCES = {
+    "references/model-overlay.md": ["Maptec.ModelOverlay", "Maptec.ModelInstanceOverlay"],
+    "references/text-overlay.md": ["Maptec.TextOverlay", "getItem"],
+    "references/print-screen.md": ["map.printScreen", "returnType"],
     "references/icon-overlay.md": ["Maptec.IconOverlay", "getClusterExpansionZoom"],
     "references/circle-effects.md": [
         "Maptec.CircleOverlayType.Wave",
@@ -55,6 +58,7 @@ REQUIRED_CAPABILITY_REFERENCES = {
         "Maptec.Heatmap3DOverlay",
         "Maptec.HexagonOverlay",
         "Maptec.MaskOverlay",
+        "Maptec.WallOverlay",
     ],
     "references/overlay-advanced.md": [
         "Maptec.PointOverlay",

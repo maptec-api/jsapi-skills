@@ -32,7 +32,7 @@ const stations = new Maptec.IconOverlay({
       position: [103.8601, 1.3002],
       text: "站点 B",
       iconSize: 0.8,
-      heading: 30,
+      rotation: 30,
       properties: { stationId: "B" }
     }
   ],
@@ -50,7 +50,7 @@ map.addOverlay(stations);
 
 - `position: LngLatLike`
 - `iconImage?`、`iconSize?`、`iconOpacity?`
-- `heading?`、`anchor?`、`offset?`
+- `rotation?`（单项顺时针角度，默认 0，可用 `updateItem({id, rotation: 90})` 更新。仅在未指定时回退到旧字段 `heading`。集合的 `rotationAlignment` 控制对齐方式）、`anchor?`、`offset?`
 - `text?`、`textSize?`、`textColor?`、`textOpacity?`
 - `textHaloColor?`、`textHaloWidth?`、`textHaloBlur?`
 - `textOffset?`、`textAnchor?`、`textJustify?`

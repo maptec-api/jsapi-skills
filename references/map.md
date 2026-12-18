@@ -8,7 +8,7 @@
 |---|---|
 | “生成一个新加坡的地图” | 创建 `new Maptec.Map(...)`，设置容器、样式、中心点和缩放级别 |
 | “初始化地图” | 设置 `Maptec.apiKey`，创建地图实例，监听 `load` |
-| “打开某个地点的地图” | 明确中心点坐标；若只有地名，先使用地理编码能力 |
+| “打开某个地点的地图” | 有坐标则直接 `center`；具名 POI 用 `PlaceSearch.search`（`place-search.md`）；街道门牌用 `Geocode.getLocation`（`geocoding.md`）；国家/城市可用默认中心表或 Geocode |
 
 ## 初始化地图
 
@@ -120,7 +120,13 @@ map.on("error", onError);
 
 ## 根据地名加载地图
 
-如果用户只给出地名，不能凭空编造精确坐标。可使用产品默认坐标，或先调用地理编码能力。
+如果用户只给出地点文本，不能凭空编造精确坐标：
+
+- **国家/城市**（如 Singapore、新加坡）：用上表默认中心，或对宏观地名调用 `Geocode.getLocation`。
+- **地标、商场、景点、品牌等 POI**：使用 `PlaceSearch.search`（见 `place-search.md`），不要用 Geocode 代替 POI 检索。
+- **街道门牌**：使用 `Geocode.getLocation`（见 `geocoding.md`）。
+
+国家/城市示例：
 
 ```js
 geocode.getLocation("Singapore", { region: "SG" }, (error, result) => {
@@ -149,6 +155,10 @@ geocode.getLocation("Singapore", { region: "SG" }, (error, result) => {
 ## Agent 规则
 
 - 生成地图加载代码时，必须先确认容器、样式、中心点和缩放级别。
-- 如果用户只提供地名，不要编造精确坐标；应使用地理编码能力或明确使用产品默认中心点。
+- 如果用户只提供地点文本，不要编造精确坐标：具名 POI 用 `PlaceSearch`；街道门牌用 `Geocode`；国家/城市用默认中心表或 Geocode，并说明假设。
 - 地图相关控件、覆盖物、路线、检索结果和动画对象应在 `load` 后添加。
 - 必须说明地图实例销毁方式，优先使用当前 SDK 支持的 `map.destroy()` 或 `map.remove()`。
+
+## 底图瓦片缓存版本
+
+创建地图时可传 `tileCacheVersion: 2`，作为底图瓦片请求和缓存的版本后缀。接受非负整数或纯数字字符串，默认 `"1"`。需要切换缓存版本时统一调整，避免每次加载生成随机值。

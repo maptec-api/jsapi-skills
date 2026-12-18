@@ -1,11 +1,12 @@
 # 高级可视化覆盖物参考
 
-当用户要求批量图标以外的高级二维/三维数据可视化时，使用本参考。本文件覆盖 `PrismOverlay`、`HeatmapOverlay`、`Heatmap3DOverlay`、`HexagonOverlay` 和 `MaskOverlay`。海量纯色圆点、OD 飞线与空间三维折线见 `references/overlay-advanced.md`，不在此重复。
+当用户要求批量图标以外的高级二维/三维数据可视化时，使用本参考。本文件覆盖 `WallOverlay`、`PrismOverlay`、`HeatmapOverlay`、`Heatmap3DOverlay`、`HexagonOverlay` 和 `MaskOverlay`。海量纯色圆点、OD 飞线与空间三维折线见 `references/overlay-advanced.md`，不在此重复。
 
 ## 选型
 
 | 需求 | 类 |
 |---|---|
+| 沿路径拉伸的围栏、流动光墙 | `Maptec.WallOverlay` |
 | 带固定高度的区域、建筑体块、三维行政区 | `Maptec.PrismOverlay` |
 | 点密度的二维热度分布 | `Maptec.HeatmapOverlay` |
 | 有高度曲面的三维热度分布 | `Maptec.Heatmap3DOverlay` |
@@ -210,9 +211,31 @@ function cleanup() {
 
 ## Agent 规则
 
-- 只使用已公开的 `PrismOverlay`、`HeatmapOverlay`、`Heatmap3DOverlay`、`HexagonOverlay`、`MaskOverlay`，不要发明相似类名。
+- 只使用已公开的 `WallOverlay`、`PrismOverlay`、`HeatmapOverlay`、`Heatmap3DOverlay`、`HexagonOverlay`、`MaskOverlay`，不要发明相似类名。
 - 二维热力和三维热力必须根据用户是否需要高度表达进行选型。
 - 蜂窝统计必须显式实现聚合函数，不能声称 SDK 自动完成业务指标计算。
 - Prism 纹理必须先 `loadImage` 和 `addImage`，清理时只移除当前业务拥有的图片资源。
 - 异步加载必须检查 HTTP 响应、空数据和几何类型；失败时不要继续创建 Overlay。
 - 保存 Overlay 引用，停止动画、解绑事件并调用 `map.removeOverlay` 清理。
+
+## WallOverlay 三维墙体
+
+沿边界拉伸墙面用 WallOverlay，填充整个区域体块用 PrismOverlay，仅绘制空间线条用 Polyline3DOverlay。倾斜视角便于观察高度。
+
+```js
+function addFence(map) {
+  const walls = new Maptec.WallOverlay({
+    baseHeight: 0, extrusionHeight: 35,
+    fillGradient: ["#125088", "#36deff"],
+    showDirection: true, direction: "forward", directionSpeed: 25,
+    data: [{id: "park", paths: [{id: "outer", positions: [
+      [103.85, 1.29], [103.853, 1.29], [103.852, 1.292], [103.85, 1.29]
+    ]}]}]
+  });
+  map.addOverlay(walls);
+  walls.updateItem({id: "park", fillOpacity: 0.7});
+  return () => map.removeOverlay(walls);
+}
+```
+
+每条墙和每条路径都要有字符串 ID。positions 使用二维经纬度，闭合时重复起点，断开的路径分开写。墙顶高度为 baseHeight 加 extrusionHeight（米）。渐变按底、顶排列，流速单位为米/秒，反向使用 reverse。分段样式用路径的 segments，每段指定 id 和不重叠的原始边区间 [startEdge, endEdge)。拾取返回墙体 ID，更新时使用该 ID。

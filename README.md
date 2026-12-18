@@ -1,8 +1,10 @@
 # jsapi-skills
 
-为 AI Agent 提供 MAPTEC JSAPI 服务能力的 Skill 集合，支持地图加载、交互、控件、事件、基础与高级可视化覆盖物、地点检索、路线规划和自定义图层等功能。
+为 AI Agent 提供 MAPTEC JSAPI 服务能力的 Skill 集合，支持地图加载、交互、控件、事件、文字标注、三维模型、地图截图、基础与高级可视化覆盖物、地点检索、路线规划和自定义图层等功能。
 
 ## 简介
+
+本版按 MAPTEC JSAPI v1.8.1 核对。使用旧版 SDK 时请先确认项目依赖版本。新增 [原生模型](references/model-overlay.md)、[文字标注](references/text-overlay.md)、[地图截图](references/print-screen.md) 和 [三维墙体](references/visualization-overlays.md)，并更新了覆盖物管理与渲染要素查询范围。
 
 `jsapi-skills` 把 Maptec JSAPI 能力整理成结构化文档，供 AI Agent 进行能力归类、API 选型、参数约束、生命周期清理和代码生成。核心入口是 `SKILL.md`，各项能力的详细规则在 `references/` 目录下。海量圆点、OD 飞线与空间三维折线见 [overlay-advanced.md](references/overlay-advanced.md)；其余高级覆盖物见各分专题（如 `icon-overlay.md`、`visualization-overlays.md`）。
 
@@ -30,12 +32,16 @@
 | 高级可视化 | 三维棱柱、二维/三维热力、三维蜂窝、区域遮罩、海量圆点、OD 飞线、空间三维折线 | “展示三维订单热力图”“画 OD 飞线” |
 | 覆盖物管理 | 统一显隐、查询、批量添加/移除与清空 | “隐藏全部业务覆盖物” |
 | 渲染要素查询 | 点击、框选、全视口查询可见要素；`map.pick` 拾取覆盖物并按 ID 更新样式 | “框选 POI”“点击高亮所选圆点” |
-| 自定义图层 | 自定义 WebGL/Three.js 图层和三维模型 | “加载 GLTF 三维模型” |
+| 文字标注 | TextOverlay 批量绘制纯文字，支持高度和描边 | “标注仓库名称” |
+| 三维模型 | ModelOverlay 加载单个模型，ModelInstanceOverlay 批量复用模型 | “显示一组车辆” |
+| 三维墙体 | WallOverlay 沿路径拉伸墙面 | “绘制园区电子围栏” |
+| 地图截图 | printScreen 导出视口或局部图片 | “下载高清 PNG” |
+| 自定义图层 | 自定义 WebGL / Three.js 渲染 | “使用自定义着色器” |
 | 信息窗口 | 信息窗口覆盖物 | “点击地图增加一个信息窗口” |
 | 轨迹动画 | 关键帧轨迹、轨迹增长、沿线移动、车头朝向、视角跟随 | “让小车图标沿路线移动” |
 | POI 检索 | 关键词、周边、类型、详情检索 | “搜索新加坡所有咖啡馆并标注” |
 | 路线规划 | 驾车路线规划与展示 | “绘制 NUS 到乌节路的驾车路线” |
-| 地理编码 | 地址转经纬度坐标 | “将新加坡摩天观景轮标注在地图上” |
+| 地理编码 | 街道/门牌地址转经纬度坐标 | “将 10 Bayfront Avenue 转换为坐标并标注” |
 | 逆地理编码 | 经纬度坐标转地址信息 | “将用户当前位置坐标转换为详细地址” |
 
 ## Maptec JSAPI 接入

@@ -54,7 +54,7 @@ function copyEntry(name, targetDir) {
 
 function install() {
   const targetDir = resolveTargetDir();
-  const entries = ["SKILL.md", "README.md", "references", "scripts", "package.json"];
+  const entries = ["SKILL.md", "README.md", "LICENSE", "references", "package.json"];
 
   fs.mkdirSync(targetDir, { recursive: true });
   for (const entry of entries) {

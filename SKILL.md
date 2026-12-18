@@ -1,11 +1,11 @@
 ---
 name: jsapi-skills
-description: 为 AI Agent 提供 MAPTEC JSAPI 服务能力的 Skill 集合，支持地图加载、交互、控件、事件、基础与高级可视化覆盖物、地点检索、路线规划、自定义图层等功能，让AI能够精准选择类、方法、参数、生命周期和清理方式。
+description: 为 AI Agent 提供 MAPTEC JSAPI 服务能力的 Skill 集合，支持地图加载、交互、控件、事件、文字标注、三维模型、地图截图、基础与高级可视化覆盖物、地点检索、路线规划、自定义图层等功能，让AI能够精准选择类、方法、参数、生命周期和清理方式。
 ---
 
 # Maptec JSAPI Skill
 
-为 AI Agent 提供 MAPTEC JSAPI 服务能力的 Skill 集合，支持地图加载、交互、控件、事件、基础与高级可视化覆盖物、地点检索、路线规划、自定义图层等功能，让AI能够精准选择类、方法、参数、生命周期和清理方式。
+为 AI Agent 提供 MAPTEC JSAPI 服务能力的 Skill 集合，支持地图加载、交互、控件、事件、文字标注、三维模型、地图截图、基础与高级可视化覆盖物、地点检索、路线规划、自定义图层等功能，让AI能够精准选择类、方法、参数、生命周期和清理方式。
 
 ## 合规使用说明（Compliance Guidelines）
 
@@ -65,17 +65,21 @@ npm ls @maptec/maptec-js
 | 高级可视化 | 支持三维棱柱、二维/三维热力、三维蜂窝、区域遮罩、海量圆点、OD 飞线与空间三维折线 | “把订单密度展示成三维热力图”“画 OD 飞线” |
 | 覆盖物管理 | 支持统一显隐、按 ID 查询、批量添加/移除和清空 | “隐藏全部业务覆盖物并按 ID 恢复一个图层” |
 | 渲染要素查询 | 支持点击、框选和全视口查询当前可见要素；支持 `map.pick` 拾取覆盖物并按 ID 更新样式 | “框选并列出当前区域内的 POI”“点击圆点高亮所选海量点” |
-| 自定义图层 | 支持自定义 WebGL/Three.js 图层和三维模型 | “在地图上加载带阴影的 GLTF 模型” |
+| 文字标注 | TextOverlay 批量绘制纯文字，支持高度和描边 | “标注仓库名称” |
+| 三维模型 | ModelOverlay 加载单个模型，ModelInstanceOverlay 批量复用模型 | “显示一组车辆” |
+| 三维墙体 | WallOverlay 沿路径拉伸墙面 | “绘制园区电子围栏” |
+| 地图截图 | printScreen 导出视口或局部图片 | “下载高清 PNG” |
+| 自定义图层 | 自定义 WebGL / Three.js 渲染 | “使用自定义着色器” |
 | 信息窗口 | 面向业务可视化场景，支持信息窗口覆盖物 | “点击地图增加一个信息窗口展示当前位置经纬度” |
 | 轨迹动画 | 面向动态轨迹可视化场景，支持关键帧轨迹、行驶轨迹增长、图标沿线移动、车头自动朝向、视角跟随 | “让小车图标沿路线移动”“实现轨迹回放并支持暂停、继续、停止” |
 | POI检索 | 面向 POI 检索场景，支持关键词检索、周边检索、类型检索、详情检索 | “搜索新加坡所有咖啡馆并标注在地图上”“乌节路附近的餐厅” |
 | 路线规划 | 面向路线规划场景，支持驾车路线规划和路线展示 | “绘制一个新加坡国立大学到乌节路的驾车路线” |
-| 地理编码 | 面向地址解析场景，支持将地址转换为经纬度坐标 | “将新加坡摩天观景轮标注在地图上” |
+| 地理编码 | 面向街道/门牌地址解析，支持将地址转换为经纬度坐标 | “将 10 Bayfront Avenue 转换为坐标并标注” |
 | 逆地理编码 | 面向坐标反查地址场景，支持将经纬度转换为地址信息 | “将用户当前位置坐标转换为详细地址” |
 
 ## 能力路由
 
-按需只读取相关参考文档：
+以下能力按 SDK v1.8.1 核对。旧版项目先检查已安装版本，按需读取相关参考文档：
 
 - **地图加载**：`references/map.md`。
 - **地图交互**：`references/operate.md`。
@@ -86,7 +90,10 @@ npm ls @maptec/maptec-js
 - **Marker**：`references/marker.md`。
 - **矢量覆盖物**：`references/overlay.md`；Circle 波纹、雷达、阴影、发光或聚合读取 `references/circle-effects.md`。
 - **批量图标**：`references/icon-overlay.md`。
-- **三维棱柱、二维/三维热力、三维蜂窝、区域遮罩**：`references/visualization-overlays.md`。
+- **纯文字与带高度的标注**：`references/text-overlay.md`。图文组合与碰撞避让用 IconOverlay，自定义 HTML 用 Marker。
+- **单个或批量 glTF / GLB 模型**：优先读取 `references/model-overlay.md`。
+- **地图截图、图片下载**：`references/print-screen.md`。
+- **三维墙体、三维棱柱、二维/三维热力、三维蜂窝、区域遮罩**：`references/visualization-overlays.md`。
 - **海量纯色圆点、OD 飞线脉冲、空间三维折线**：`references/overlay-advanced.md`（仅上述三类；批量图标仍读 `icon-overlay.md`，热力/棱柱/蜂窝/遮罩仍读 `visualization-overlays.md`，同一需求不要重复读取多份高级可视化文档）。
 - **覆盖物统一管理**：`references/overlay-manager.md`。
 - **点击、框选或全视口渲染要素查询 / 覆盖物拾取**：`references/query-rendered-features.md`（`queryRenderedFeatures` 与 `map.pick` + `updateItem`）。
@@ -94,7 +101,7 @@ npm ls @maptec/maptec-js
 - **信息窗口**：`references/popup.md`。
 - **轨迹动画**：`references/track.md`；如果轨迹来自真实道路，先读取 `references/routing.md`。
 - **POI检索**：`references/place-search.md`；需要填写或匹配 POI `type/types` 时读取 `references/poi-categories.md`；地点范围不明确或附近检索需要中心点时读取 `references/geocoding.md`。
-- **路线规划**：`references/routing.md`；起终点是地址或地名时先读取 `references/geocoding.md`。
+- **路线规划**：`references/routing.md`；起终点为 POI/地标读 `references/place-search.md`，街道/门牌地址读 `references/geocoding.md`。
 - **地理编码**：`references/geocoding.md`；需要标注结果时读取 `references/marker.md`。
 - **逆地理编码**：`references/re-geocoding.md`；需要用户当前位置时结合浏览器 `navigator.geolocation`。
 
@@ -113,9 +120,11 @@ npm ls @maptec/maptec-js
    - 矢量覆盖物：`Maptec.CircleOverlay`、`Maptec.PolylineOverlay`、`Maptec.PolygonOverlay`、`Maptec.GeoJSONOverlay`
    - Circle 特效：`Maptec.CircleOverlayType.Wave`、`Maptec.CircleOverlayType.RadarScan`、阴影、发光和聚合参数
    - 批量图标：`Maptec.IconOverlay`
-   - 高级可视化：`Maptec.PrismOverlay`、`Maptec.HeatmapOverlay`、`Maptec.Heatmap3DOverlay`、`Maptec.HexagonOverlay`、`Maptec.MaskOverlay`、`Maptec.PointOverlay`、`Maptec.PulseLinkOverlay`、`Maptec.Polyline3DOverlay`
+   - 文字与模型：`Maptec.TextOverlay`、`Maptec.ModelOverlay`、`Maptec.ModelInstanceOverlay`
+   - 地图截图：`map.printScreen(options?)`
+   - 高级可视化：`Maptec.WallOverlay`、`Maptec.PrismOverlay`、`Maptec.HeatmapOverlay`、`Maptec.Heatmap3DOverlay`、`Maptec.HexagonOverlay`、`Maptec.MaskOverlay`、`Maptec.PointOverlay`、`Maptec.PulseLinkOverlay`、`Maptec.Polyline3DOverlay`
    - 覆盖物管理：`map.overlayManager`、`map.addOverlay/removeOverlay`、按 ID 查询与 `removeAll`
-   - 渲染要素查询与覆盖物拾取：`map.queryRenderedFeatures(pointOrBox?, options?)`；`map.pick(windowPosition, width?, height?)` 与各 Overlay 的 `updateItem`
+   - 渲染要素查询与覆盖物拾取：`map.queryRenderedFeatures(pointOrBox?, options?)`；`map.pick(windowPosition, width?, height?)` 与对应实例的更新方法
    - 自定义图层：`map.addCustomLayer/removeCustomLayer`、`Maptec.MercatorCoordinate`
    - 信息窗口：`Maptec.Popup`
    - 轨迹动画：`PointKeyFrameTrack`、`PolylineKeyFrameTrack`、`CameraKeyFrameTrack`、`CameraOrbitKeyFrameTrack`
@@ -138,14 +147,14 @@ npm ls @maptec/maptec-js
 
 - 真实 POI 必须使用 `Maptec.PlaceSearch`，不要伪造咖啡馆、餐厅、酒店等真实数据。
 - POI `type/types` 必须来自 `references/poi-categories.md` 的 Maptec 类目值；不要使用未确认的通用词如 `school`、`restaurant`、`hotel`、`parking`，除非该值在类目补充中明确存在。不确定时只用关键词检索，不要强塞类型过滤。
-- 地址、地名、地标转坐标必须先用 `Maptec.Geocode.getLocation`。
+- **街道地址、门牌或邮编式址点**转坐标使用 `Maptec.Geocode.getLocation`；**地标、商场、景点、品牌等具名 POI** 使用 `Maptec.PlaceSearch.search`（见 `references/place-search.md`）。路线起终点按 `references/routing.md` 解析，不要用 Geocode 代替 POI 检索。
 - 坐标反查地址必须用 `Maptec.Geocode.getAddress`。
 - 真实驾车路线必须使用 `Maptec.Driving` 或 `Maptec.TruckDriving`，不要用手写折线冒充路线规划。
 - 路线规划结果必须使用 `Maptec.Marker` 增加起终点方向图标，起点标识“起”，终点标识“终”，并在清理阶段移除这两个 Marker。
 - Marker、Popup 和所有公开 Overlay 通过 `map.addOverlay(overlay)` 添加，通过 `map.removeOverlay(overlay)` 或对应销毁方法清理；需要统一显隐、按 ID 查询或清空时使用 `map.overlayManager`。
 - Circle 波纹、雷达和聚合只在 `unit: "pixels"` 时生效；表示实际地理范围时必须使用 `unit: "meters"`。
-- `queryRenderedFeatures({overlays})` 当前只确认支持 `GeoJSONOverlay`、`CircleOverlay`、`PolylineOverlay`、`PolygonOverlay`；不能把其他高级 Overlay 直接传入。
-- `map.pick` 使用画布像素坐标；返回的 `object`/`id` 用于 `updateItem` 或聚合展开（`getClusterExpansionZoom` 等），不要与 `queryRenderedFeatures` 的 GeoJSON 要素结果混用。
+- `queryRenderedFeatures({overlays})` 在 v1.8.1 支持 `GeoJSONOverlay`、`CircleOverlay`、`PolylineOverlay`、`PolygonOverlay`、`IconOverlay`、`PrismOverlay`、`HeatmapOverlay`、`HexagonOverlay`、`MaskOverlay`。不要传入 Heatmap3D、文字、墙体或模型覆盖物。
+- `map.pick` 使用画布像素坐标；返回的 `object`/`id` 用于实例属性更新、`updateItem` 或聚合展开（`getClusterExpansionZoom` 等），不要与 `queryRenderedFeatures` 的 GeoJSON 要素结果混用。
 - 底图 `map.language` 与 PlaceSearch/Geocode/Driving 的服务返回语言是不同作用域，不能混为一个设置。
 - 自定义图层必须提供唯一 ID、`type: "custom"`、`render` 和资源清理；经纬度转模型世界坐标使用 `Maptec.MercatorCoordinate`。
 - TMC 样式 `traffic_dark`、`traffic_light` 以当前 `@maptec/maptec-js` npm 发行版与项目已配置的样式环境为准；接入前仍需确认 API Key 权限、交通数据授权及目标环境是否提供这两个样式 ID。

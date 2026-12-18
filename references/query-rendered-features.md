@@ -57,6 +57,9 @@ map.on("click", onMapClick);
 
 | 覆盖物 | 典型更新 API |
 | --- | --- |
+| `TextOverlay` | 按返回的 id 调用 `overlay.getItem(id)` 或 `overlay.updateItem({id, text})` |
+| `WallOverlay` | 返回墙体 ID，使用 `overlay.updateItem({id, fillOpacity: 0.8})` |
+| `ModelOverlay` / `ModelInstanceOverlay` | 直接修改命中的 `object`（单模型或 ModelInstance）的 heading 等属性，不能要求命中结果带 id |
 | `PointOverlay` | `overlay.updateItem({ id, fillColor, size, ... })` |
 | `Polyline3DOverlay` | `overlay.updateItem({ id, strokeColor, strokeWidth, ... })` |
 | `PulseLinkOverlay` | `overlay.updateItem({ id, start?, end?, properties? })`；线色与脉冲用覆盖物级 `lineColors`、`pulseColors` 或样式回调，不要放进 `updateItem` |
@@ -110,7 +113,7 @@ const features = map.queryRenderedFeatures(event.point, {
 });
 ```
 
-`overlays` 当前只确认支持 `GeoJSONOverlay`、`CircleOverlay`、`PolylineOverlay`、`PolygonOverlay`。不要把 `IconOverlay`、`PrismOverlay`、热力图、蜂窝或遮罩直接传入 `overlays`，除非后续 SDK 类型已明确扩展。
+`overlays` 在 v1.8.1 支持 `GeoJSONOverlay`、`CircleOverlay`、`PolylineOverlay`、`PolygonOverlay`、`IconOverlay`、`PrismOverlay`、`HeatmapOverlay`、`HexagonOverlay`、`MaskOverlay`。不要传入 Heatmap3D、文字、墙体或模型覆盖物。
 
 ## 框选查询
 

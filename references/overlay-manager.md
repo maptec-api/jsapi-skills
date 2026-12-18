@@ -4,9 +4,9 @@
 
 ## 能力范围
 
-`map.overlayManager` 管理 `CircleOverlay`、`PolylineOverlay`、`PolygonOverlay`、`PrismOverlay`、`HeatmapOverlay`、`Heatmap3DOverlay`、`HexagonOverlay`、`MaskOverlay`、`IconOverlay`。
+SDK v1.8.1 的 `MapOverlay` 包含 `TextOverlay`、`WallOverlay`、`CircleOverlay`、`GeoJSONOverlay`、`Heatmap3DOverlay`、`HeatmapOverlay`、`HexagonOverlay`、`IconOverlay`、`Marker`、`MaskOverlay`、`ModelInstanceOverlay`、`ModelOverlay`、`PointOverlay`、`PolygonOverlay`、`Polyline3DOverlay`、`PolylineOverlay`、`Popup`、`PrismOverlay`、`PulseLinkOverlay`。
 
-`Marker`、`Popup` 可通过 `map.addOverlay/removeOverlay` 使用，但不属于公开 `MapOverlay` 类型联合，不要宣称它们支持全部 `OverlayManager` 查询和统一显隐语义。
+批量模型注册整个 ModelInstanceOverlay。单个实例通过集合的 get/add/remove 管理，实例 ID 与覆盖物 ID 分开使用。
 
 ## 添加单个或多个覆盖物
 
@@ -54,11 +54,12 @@ const sameList = map.overlayManager.overlays;
 ```js
 map.removeOverlay([circle, route]);
 
-map.overlayManager.removeOverlayById("route-line");
+// 也可以改为按 ID 移除单个覆盖物
+// map.overlayManager.removeOverlayById("route-line");
 map.overlayManager.removeAll();
 ```
 
-`map.removeOverlay` 支持数组；`OverlayManager.removeOverlay` 使用单个 Overlay 实例。清空前如果 Overlay 注册了业务 listener，应先逐个解绑。
+`map.removeOverlay` 和 `OverlayManager.removeOverlay` 均支持单个实例或数组。清空前如果 Overlay 注册了业务 listener，应先逐个解绑。
 
 ```js
 function cleanup() {
@@ -76,4 +77,3 @@ function cleanup() {
 - 创建 Overlay 时设置稳定且唯一的 `id`，不要依赖自动 ID 做跨流程查询。
 - 批量添加/移除优先使用 `map.addOverlay(array)`、`map.removeOverlay(array)`。
 - `removeAll` 会移除托管 Overlay；业务事件 listener、外部 DOM 和计时器仍应由业务代码清理。
-- 不要把 Marker/Popup 宣称为 `MapOverlay` 联合中的类型。
