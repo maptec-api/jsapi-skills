@@ -4,7 +4,7 @@
 
 ## 能力范围
 
-SDK v1.8.1 的 `MapOverlay` 包含 `TextOverlay`、`WallOverlay`、`CircleOverlay`、`GeoJSONOverlay`、`Heatmap3DOverlay`、`HeatmapOverlay`、`HexagonOverlay`、`IconOverlay`、`Marker`、`MaskOverlay`、`ModelInstanceOverlay`、`ModelOverlay`、`PointOverlay`、`PolygonOverlay`、`Polyline3DOverlay`、`PolylineOverlay`、`Popup`、`PrismOverlay`、`PulseLinkOverlay`。
+SDK v1.8.0 的 `MapOverlay` 包含 `TextOverlay`、`WallOverlay`、`CircleOverlay`、`GeoJSONOverlay`、`Heatmap3DOverlay`、`HeatmapOverlay`、`HexagonOverlay`、`IconOverlay`、`Marker`、`MaskOverlay`、`ModelInstanceOverlay`、`ModelOverlay`、`PointOverlay`、`PolygonOverlay`、`Polyline3DOverlay`、`PolylineOverlay`、`Popup`、`PrismOverlay`、`PulseLinkOverlay`。
 
 批量模型注册整个 ModelInstanceOverlay。单个实例通过集合的 get/add/remove 管理，实例 ID 与覆盖物 ID 分开使用。
 

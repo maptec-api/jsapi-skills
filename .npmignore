@@ -1,0 +1,4 @@
+# Skill 发布物仅含 package.json `files` 所列条目；下列目录仅供仓库开发与校验，不进入 npm 包。
+examples/
+scripts/
+dist/

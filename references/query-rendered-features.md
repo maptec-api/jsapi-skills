@@ -113,7 +113,7 @@ const features = map.queryRenderedFeatures(event.point, {
 });
 ```
 
-`overlays` 在 v1.8.1 支持 `GeoJSONOverlay`、`CircleOverlay`、`PolylineOverlay`、`PolygonOverlay`、`IconOverlay`、`PrismOverlay`、`HeatmapOverlay`、`HexagonOverlay`、`MaskOverlay`。不要传入 Heatmap3D、文字、墙体或模型覆盖物。
+`overlays` 在 v1.8.0 支持 `GeoJSONOverlay`、`CircleOverlay`、`PolylineOverlay`、`PolygonOverlay`、`IconOverlay`、`PrismOverlay`、`HeatmapOverlay`、`HexagonOverlay`、`MaskOverlay`。不要传入 Heatmap3D、文字、墙体或模型覆盖物。
 
 ## 框选查询
 

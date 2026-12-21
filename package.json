@@ -1,6 +1,6 @@
 {
   "name": "@maptec/jsapi-skills",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Maptec JSAPI Agent Skill package",
   "type": "module",
   "bin": {
@@ -14,7 +14,7 @@
     "references"
   ],
   "scripts": {
-    "validate": "python3 scripts/validate_jsapi_skill.py .",
+    "validate": "python3 scripts/validate_jsapi_skill.py . && node --test examples/3d-scene-logistics/park.test.js",
     "package:workbuddy": "npm run validate && python3 scripts/package_workbuddy.py"
   },
   "keywords": [

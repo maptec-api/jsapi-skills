@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>物流园 · Three.js GLB → Maptec ModelOverlay</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        font-family: system-ui, sans-serif;
+      }
+      #app {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        height: 100%;
+      }
+      aside {
+        padding: 12px 14px;
+        background: #f4f6f8;
+        border-right: 1px solid #d8dde3;
+        overflow: auto;
+      }
+      aside h1 {
+        font-size: 1.05rem;
+        margin: 0 0 8px;
+      }
+      aside p {
+        font-size: 0.85rem;
+        line-height: 1.45;
+        color: #444;
+      }
+      aside button {
+        display: block;
+        width: 100%;
+        margin: 6px 0;
+        padding: 8px 10px;
+        cursor: pointer;
+      }
+      #status {
+        margin-top: 10px;
+        font-size: 0.8rem;
+        white-space: pre-wrap;
+        color: #333;
+      }
+      #map {
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <aside>
+        <h1>物流园程序化场景</h1>
+        <p>
+          锚点：新加坡西部概念园区。三座仓库（蓝顶可改）、办公楼、货车列。模型由
+          Three.js 导出内存 GLB，经 ModelOverlay / ModelInstanceOverlay 落图。
+        </p>
+        <button type="button" id="btn-red-roof">第二座仓库改为红顶</button>
+        <button type="button" id="btn-move-office">办公楼向东移动 20 米</button>
+        <button type="button" id="btn-rebuild">按当前布局参数重建</button>
+        <p id="status">初始化中…</p>
+      </aside>
+      <div id="map"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

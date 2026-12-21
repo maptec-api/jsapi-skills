@@ -4,7 +4,9 @@
 
 ## 简介
 
-本版按 MAPTEC JSAPI v1.8.1 核对。使用旧版 SDK 时请先确认项目依赖版本。新增 [原生模型](references/model-overlay.md)、[文字标注](references/text-overlay.md)、[地图截图](references/print-screen.md) 和 [三维墙体](references/visualization-overlays.md)，并更新了覆盖物管理与渲染要素查询范围。
+本版以 MAPTEC JSAPI v1.8.0 为基准。使用旧版 SDK 时请先确认项目依赖版本。新增 [原生模型](references/model-overlay.md)、[程序化三维场景](references/3d-scene.md)、[文字标注](references/text-overlay.md)、[地图截图](references/print-screen.md) 和 [三维墙体](references/visualization-overlays.md)，并更新了覆盖物管理与渲染要素查询范围。
+
+通过 `npx @maptec/jsapi-skills install` 或 npm 包安装时，仅包含 `SKILL.md`、`README.md`、`LICENSE` 与 `references/`。**`examples/` 为 Git 仓库内的维护者本地验收工程，不属于 Skill 本体，不会随安装复制。**
 
 `jsapi-skills` 把 Maptec JSAPI 能力整理成结构化文档，供 AI Agent 进行能力归类、API 选型、参数约束、生命周期清理和代码生成。核心入口是 `SKILL.md`，各项能力的详细规则在 `references/` 目录下。海量圆点、OD 飞线与空间三维折线见 [overlay-advanced.md](references/overlay-advanced.md)；其余高级覆盖物见各分专题（如 `icon-overlay.md`、`visualization-overlays.md`）。
 
@@ -34,6 +36,7 @@
 | 渲染要素查询 | 点击、框选、全视口查询可见要素；`map.pick` 拾取覆盖物并按 ID 更新样式 | “框选 POI”“点击高亮所选圆点” |
 | 文字标注 | TextOverlay 批量绘制纯文字，支持高度和描边 | “标注仓库名称” |
 | 三维模型 | ModelOverlay 加载单个模型，ModelInstanceOverlay 批量复用模型 | “显示一组车辆” |
+| 程序化三维场景 | Three.js 导出 GLB，内存交给 ModelOverlay / 实例批量落图 | “在坐标旁建物流园概念模型” |
 | 三维墙体 | WallOverlay 沿路径拉伸墙面 | “绘制园区电子围栏” |
 | 地图截图 | printScreen 导出视口或局部图片 | “下载高清 PNG” |
 | 自定义图层 | 自定义 WebGL / Three.js 渲染 | “使用自定义着色器” |
@@ -58,7 +61,7 @@
 npx @maptec/jsapi-skills install
 ```
 
-安装完成后，默认目录为：`~/.agents/skills/jsapi-skills`
+安装完成后，默认目录为：`~/.agents/skills/jsapi-skills`（内容同上：文档与 references，不含 `examples/`）。
 
 ### （2）自定义安装目录
 

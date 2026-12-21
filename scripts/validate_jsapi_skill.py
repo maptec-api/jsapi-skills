@@ -70,7 +70,29 @@ REQUIRED_CAPABILITY_REFERENCES = {
         "map.removeCustomLayer",
         "Maptec.MercatorCoordinate",
     ],
+    "references/3d-scene.md": [
+        "GLTFExporter",
+        "Maptec.ModelOverlay",
+        "ModelInstanceOverlay",
+        "map.pick",
+        "references/model-overlay.md",
+    ],
     "references/map-style.md": ["traffic_dark", "traffic_light"],
+}
+
+THREE_D_SCENE_CROSS_LINKS = {
+    "references/model-overlay.md": ["references/3d-scene.md"],
+    "references/custom-layer.md": ["references/3d-scene.md"],
+    "references/3d-scene.md": ["references/model-overlay.md"],
+}
+
+DEMO_REFERENCE_SNIPPETS = {
+    "examples/3d-scene-logistics/src/scene-builders.js": ["GLTFExporter"],
+    "examples/3d-scene-logistics/src/park.js": [
+        "ModelOverlay",
+        "ModelInstanceOverlay",
+        ".pick(",
+    ],
 }
 
 
@@ -164,6 +186,55 @@ def check_references(skill_dir: Path) -> list[str]:
     return findings
 
 
+def check_3d_scene_cross_links(skill_dir: Path) -> list[str]:
+    findings: list[str] = []
+    for reference, required_links in THREE_D_SCENE_CROSS_LINKS.items():
+        reference_path = skill_dir / reference
+        if not reference_path.exists():
+            findings.append(f"{reference_path}: missing file for 3d-scene cross-link check")
+            continue
+        text = reference_path.read_text(encoding="utf-8", errors="ignore")
+        for link in required_links:
+            if link not in text:
+                findings.append(
+                    f"{reference_path}:1: missing cross-link '{link}' for 3d-scene"
+                )
+    return findings
+
+
+def check_3d_scene_demo(skill_dir: Path) -> list[str]:
+    """Repo-only dev fixture; not published in npm `files` or install copies."""
+    findings: list[str] = []
+    demo_dir = skill_dir / "examples" / "3d-scene-logistics"
+    if not demo_dir.is_dir():
+        findings.append(f"{demo_dir}: missing 3d-scene logistics demo directory")
+        return findings
+
+    package_json = demo_dir / "package.json"
+    if not package_json.exists():
+        findings.append(f"{package_json}: missing demo package.json")
+
+    for relative, snippets in DEMO_REFERENCE_SNIPPETS.items():
+        path = skill_dir / relative
+        if not path.exists():
+            findings.append(f"{path}: missing demo entry file")
+            continue
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        for snippet in snippets:
+            if snippet not in text:
+                findings.append(f"{path}:1: demo missing expected snippet '{snippet}'")
+
+    scene_ref = skill_dir / "references" / "3d-scene.md"
+    if scene_ref.exists():
+        scene_text = scene_ref.read_text(encoding="utf-8", errors="ignore")
+        if "examples/3d-scene-logistics/" not in scene_text:
+            findings.append(
+                f"{scene_ref}:1: missing pointer to examples/3d-scene-logistics/"
+            )
+
+    return findings
+
+
 def check_capability_coverage(skill_dir: Path) -> list[str]:
     findings: list[str] = []
     skill_text = (skill_dir / "SKILL.md").read_text(
@@ -220,6 +291,8 @@ def main(argv: list[str]) -> int:
     findings.extend(check_readme(skill_dir))
     findings.extend(check_references(skill_dir))
     findings.extend(check_capability_coverage(skill_dir))
+    findings.extend(check_3d_scene_cross_links(skill_dir))
+    findings.extend(check_3d_scene_demo(skill_dir))
     findings.extend(check_key_leaks(skill_dir))
 
     if findings:

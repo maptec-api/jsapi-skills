@@ -1,6 +1,6 @@
 # 原生三维模型
 
-单个 glTF/GLB 用 `Maptec.ModelOverlay`。同一资产的多辆车或多棵树用 `Maptec.ModelInstanceOverlay`。需要自定义着色器或接入已有 Three.js 场景时再读 `references/custom-layer.md`。
+单个 glTF/GLB 用 `Maptec.ModelOverlay`。同一资产的多辆车或多棵树用 `Maptec.ModelInstanceOverlay`。需要**运行时程序化生成**几何并导出 GLB 时读 `references/3d-scene.md`。需要自定义着色器或接入已有 Three.js 场景时再读 `references/custom-layer.md`。
 
 ## 单模型
 
@@ -23,6 +23,49 @@ function addVehicle(map, data) {
 ```
 
 需要读取内置动画列表时，在添加前监听 `load`，加载后读取 `car.animations`，按动画索引配置 `animationIndices`。纹理就绪监听 `texturesready`。清理时用原函数解绑已注册的事件。
+
+### 内存 GLB（ArrayBuffer / Uint8Array）
+
+`data` 可为 HTTPS URL、`ArrayBuffer` 或 `Uint8Array`（与 SDK 类型定义一致；具体构建版本需在目标环境实测）。适合 Three.js `GLTFExporter` 导出结果直接落图，无需落盘：
+
+```js
+async function showProceduralModel(map, glbBytes, id) {
+  const model = new Maptec.ModelOverlay({
+    id,
+    data: glbBytes,
+    position: [103.8198, 1.3521, 0],
+    scale: 1,
+  });
+  const onError = (e) => console.error("内存模型加载失败", id, e.error);
+  model.on("error", onError);
+  let added = false;
+  try {
+    map.addOverlay(model);
+    added = true;
+    let timer;
+    try {
+      await Promise.race([
+        model.ready,
+        new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new Error("模型加载超时")), 30_000);
+        }),
+      ]);
+    } finally {
+      clearTimeout(timer);
+    }
+  } catch (error) {
+    model.off("error", onError);
+    if (added) map.removeOverlay(model);
+    throw error;
+  }
+  return () => {
+    model.off("error", onError);
+    map.removeOverlay(model);
+  };
+}
+```
+
+建模与导出规范见 `references/3d-scene.md`。
 
 ## 批量实例与点选
 

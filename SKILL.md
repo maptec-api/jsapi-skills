@@ -1,6 +1,6 @@
 ---
 name: jsapi-skills
-description: 为 AI Agent 提供 MAPTEC JSAPI 服务能力的 Skill 集合，支持地图加载、交互、控件、事件、文字标注、三维模型、地图截图、基础与高级可视化覆盖物、地点检索、路线规划、自定义图层等功能，让AI能够精准选择类、方法、参数、生命周期和清理方式。
+description: 为 AI Agent 提供 MAPTEC JSAPI 服务能力的 Skill 集合，支持地图加载、交互、控件、事件、文字标注、三维模型、程序化三维场景（Three.js 导出 GLB 落图）、地图截图、基础与高级可视化覆盖物、地点检索、路线规划、自定义图层等功能，让AI能够精准选择类、方法、参数、生命周期和清理方式。
 ---
 
 # Maptec JSAPI Skill
@@ -21,11 +21,11 @@ description: 为 AI Agent 提供 MAPTEC JSAPI 服务能力的 Skill 集合，支
 
 ### Script 接入
 
-通过 [unpkg](https://unpkg.com) 加载已发布的 `@maptec/maptec-js`（与 `npm i @maptec/maptec-js` 一样默认跟 registry 最新版；生产环境可在 URL 或 `package.json` 中固定版本号）：
+通过 [unpkg](https://unpkg.com) 加载已发布的 `@maptec/maptec-js`（示例固定为 v1.8.0）：
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@maptec/maptec-js/maptec.css">
-<script src="https://unpkg.com/@maptec/maptec-js"></script>
+<link rel="stylesheet" href="https://unpkg.com/@maptec/maptec-js@1.8.0/maptec.css">
+<script src="https://unpkg.com/@maptec/maptec-js@1.8.0/Maptec.js"></script>
 ```
 
 Script 加载完成后，通过全局对象 `Maptec` 使用 JSAPI。
@@ -67,6 +67,7 @@ npm ls @maptec/maptec-js
 | 渲染要素查询 | 支持点击、框选和全视口查询当前可见要素；支持 `map.pick` 拾取覆盖物并按 ID 更新样式 | “框选并列出当前区域内的 POI”“点击圆点高亮所选海量点” |
 | 文字标注 | TextOverlay 批量绘制纯文字，支持高度和描边 | “标注仓库名称” |
 | 三维模型 | ModelOverlay 加载单个模型，ModelInstanceOverlay 批量复用模型 | “显示一组车辆” |
+| 程序化三维场景 | Three.js 建模导出 GLB，内存交给 ModelOverlay / 实例批量落图 | “在坐标旁建三座蓝顶仓库和办公楼” |
 | 三维墙体 | WallOverlay 沿路径拉伸墙面 | “绘制园区电子围栏” |
 | 地图截图 | printScreen 导出视口或局部图片 | “下载高清 PNG” |
 | 自定义图层 | 自定义 WebGL / Three.js 渲染 | “使用自定义着色器” |
@@ -79,7 +80,7 @@ npm ls @maptec/maptec-js
 
 ## 能力路由
 
-以下能力按 SDK v1.8.1 核对。旧版项目先检查已安装版本，按需读取相关参考文档：
+以下能力以 SDK v1.8.0 为基准。旧版项目先检查已安装版本，按需读取相关参考文档：
 
 - **地图加载**：`references/map.md`。
 - **地图交互**：`references/operate.md`。
@@ -92,6 +93,7 @@ npm ls @maptec/maptec-js
 - **批量图标**：`references/icon-overlay.md`。
 - **纯文字与带高度的标注**：`references/text-overlay.md`。图文组合与碰撞避让用 IconOverlay，自定义 HTML 用 Marker。
 - **单个或批量 glTF / GLB 模型**：优先读取 `references/model-overlay.md`。
+- **生成模型、程序化建模、构建三维场景、园区概念方案**（可编辑 JS 重建布局）：读取 `references/3d-scene.md`，落图 API 仍以 `references/model-overlay.md` 为准。
 - **地图截图、图片下载**：`references/print-screen.md`。
 - **三维墙体、三维棱柱、二维/三维热力、三维蜂窝、区域遮罩**：`references/visualization-overlays.md`。
 - **海量纯色圆点、OD 飞线脉冲、空间三维折线**：`references/overlay-advanced.md`（仅上述三类；批量图标仍读 `icon-overlay.md`，热力/棱柱/蜂窝/遮罩仍读 `visualization-overlays.md`，同一需求不要重复读取多份高级可视化文档）。
@@ -121,6 +123,7 @@ npm ls @maptec/maptec-js
    - Circle 特效：`Maptec.CircleOverlayType.Wave`、`Maptec.CircleOverlayType.RadarScan`、阴影、发光和聚合参数
    - 批量图标：`Maptec.IconOverlay`
    - 文字与模型：`Maptec.TextOverlay`、`Maptec.ModelOverlay`、`Maptec.ModelInstanceOverlay`
+   - 程序化三维场景（读 `references/3d-scene.md`，落图 API 同 `references/model-overlay.md`）：在用户工程中安装与构建工具匹配的 `three`；离屏 `Group`/`Mesh` + `GLTFExporter` 导出 GLB 为 `ArrayBuffer`/`Uint8Array`，经 `ModelOverlay`/`ModelInstanceOverlay` 的 `data` 落图；禁止为建模单独创建 `WebGLRenderer` 或第二 `<canvas>`
    - 地图截图：`map.printScreen(options?)`
    - 高级可视化：`Maptec.WallOverlay`、`Maptec.PrismOverlay`、`Maptec.HeatmapOverlay`、`Maptec.Heatmap3DOverlay`、`Maptec.HexagonOverlay`、`Maptec.MaskOverlay`、`Maptec.PointOverlay`、`Maptec.PulseLinkOverlay`、`Maptec.Polyline3DOverlay`
    - 覆盖物管理：`map.overlayManager`、`map.addOverlay/removeOverlay`、按 ID 查询与 `removeAll`
@@ -153,7 +156,7 @@ npm ls @maptec/maptec-js
 - 路线规划结果必须使用 `Maptec.Marker` 增加起终点方向图标，起点标识“起”，终点标识“终”，并在清理阶段移除这两个 Marker。
 - Marker、Popup 和所有公开 Overlay 通过 `map.addOverlay(overlay)` 添加，通过 `map.removeOverlay(overlay)` 或对应销毁方法清理；需要统一显隐、按 ID 查询或清空时使用 `map.overlayManager`。
 - Circle 波纹、雷达和聚合只在 `unit: "pixels"` 时生效；表示实际地理范围时必须使用 `unit: "meters"`。
-- `queryRenderedFeatures({overlays})` 在 v1.8.1 支持 `GeoJSONOverlay`、`CircleOverlay`、`PolylineOverlay`、`PolygonOverlay`、`IconOverlay`、`PrismOverlay`、`HeatmapOverlay`、`HexagonOverlay`、`MaskOverlay`。不要传入 Heatmap3D、文字、墙体或模型覆盖物。
+- `queryRenderedFeatures({overlays})` 在 v1.8.0 支持 `GeoJSONOverlay`、`CircleOverlay`、`PolylineOverlay`、`PolygonOverlay`、`IconOverlay`、`PrismOverlay`、`HeatmapOverlay`、`HexagonOverlay`、`MaskOverlay`。不要传入 Heatmap3D、文字、墙体或模型覆盖物。
 - `map.pick` 使用画布像素坐标；返回的 `object`/`id` 用于实例属性更新、`updateItem` 或聚合展开（`getClusterExpansionZoom` 等），不要与 `queryRenderedFeatures` 的 GeoJSON 要素结果混用。
 - 底图 `map.language` 与 PlaceSearch/Geocode/Driving 的服务返回语言是不同作用域，不能混为一个设置。
 - 自定义图层必须提供唯一 ID、`type: "custom"`、`render` 和资源清理；经纬度转模型世界坐标使用 `Maptec.MercatorCoordinate`。
