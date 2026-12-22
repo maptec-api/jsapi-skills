@@ -4,6 +4,60 @@
 
 已有静态模型文件、简单拉伸或围栏类需求仍优先读 `references/model-overlay.md`。需要自定义着色器或与地图共享 WebGL 上下文渲染时读 `references/custom-layer.md`。
 
+## 按任务选读示例
+
+- 物流园与坡顶仓库：`references/3d-scene-logistics.md`
+- 现代办公楼与建筑群：`references/3d-scene-buildings.md`
+- 厢式货车与车队：`references/3d-scene-vehicles.md`
+
+文件型 Skill 直接读上面的路径。AI Buddy 可调用 `maptec_sdk_reference`，将 scenario 设为文件名去掉扩展名，例如 `3d-scene-vehicles`。按需借用结构，尺寸、风格、数量和地理位置以当前需求为准。
+
+## 从观察距离决定细节
+
+1. 从最终机位想象轮廓。鸟瞰园区时，屋脊、采光带和体块高差比门把手更容易辨认。近景再补轮毂、立柱和窗框。用户指定方块风格时保留简洁体块。
+2. 先定基准尺寸，再由尺寸推导重复结构。比如按层高排窗，按轮径放车轴，按码头泊位宽度排吊机。把可编辑的尺寸、朝向、颜色放在建模函数入口，保留稳定业务 ID。
+3. 在同一米制平面草排布局，算入挑檐和旋转后的占地。宽 w、深 d、转角 t（弧度）在东西方向的包围宽为 `abs(w*cos(t)) + abs(d*sin(t))`，南北方向交换 w 和 d。检查相邻物体间距及通道，再转经纬度。
+4. 用少量主色统一材质，让功能部件形成对比。薄片和墙面留微小间距避免闪烁。批量重复优先复用 GLB，近景独有的细节无需复制给每个远处实例。
+
+| 现象 | 先检查 |
+| --- | --- |
+| 悬浮或下沉 | 导出前用 new THREE.Box3().setFromObject(group) 看 min.y，区分局部底面与地图高程 |
+| 能拾取但轮廓挤在一起 | 检查米制偏移、旋转后的占地与相机范围 |
+| 只有底图 | 分别检查依赖、GLB 字节数、overlay.ready 和视口，每一步保留原始异常 |
+
+## 先按实物尺寸取景
+
+用户说「拉近」「看清细节」时，根据主体尺寸和容器宽度主动选近景，无需追问具体 zoom。尊重用户明确指定的镜头。地图 load 且覆盖物 ready 后确定最终视角，避免后续自动适配覆盖近景。
+
+- **单体**：以主体中心为焦点。以赤道附近、宽约 560 CSS 像素的地图为例，12 米货车可从 zoom 21 左右、pitch 45° 起试，斜看车头和侧面。狭长物体尽量让长边沿画面横向展开。若高度较大，给顶部留空间。
+- **园区**：用各栋实际占地的外缘求并集，包含屋檐、朝向与车辆，避免把无关搜索点算进来。约 210 米宽的物流园可从 zoom 17.3 左右起试。多点 fitBounds 用少量屏幕像素留白，避免同时扩经纬度范围、加大 padding、再设过低的 maxZoom。窄屏酌减留白。
+- **高耸物体**：风机要计入塔高和叶片半径，按最高点留出画面上方空间，优先错开投影轮廓。标注按用户需求添加，避免大字号名称盖住主体。
+
+可用下式估算初始 zoom（512 像素世界基准，局部平面近似）。spanM 取沿画面横向的总宽度，widthPx 取地图容器宽度。实际再按地图允许范围、纵向空间和俯仰调整。
+
+```js
+function framingZoom(spanM, widthPx, lat) {
+  const metresAtZero = 40075016.686 * Math.cos(lat * Math.PI / 180) / 512;
+  return Math.log2(metresAtZero * (widthPx * 0.65) / spanM);
+}
+```
+
+## 区分几何和可摆放对象
+
+Geometry 描述顶点。先用材质把它包装成 Mesh，再设置位置、旋转或加入 Group。Group 用于整体移动多个子对象。辅助函数的入参保持一致，尤其不要把 CylinderGeometry 直接传给访问 mesh.position 的函数。
+
+```js
+function makeTower(THREE, height = 80) {
+  const group = new THREE.Group();
+  const geometry = new THREE.CylinderGeometry(1.6, 3, height, 20);
+  const material = new THREE.MeshStandardMaterial({ color: 0xf1f4f6 });
+  const tower = new THREE.Mesh(geometry, material);
+  tower.position.set(0, height / 2, 0);
+  group.add(tower);
+  return group;
+}
+```
+
 ## 分工与边界
 
 | 层级 | 职责 |
@@ -23,12 +77,19 @@
 
 ## 最小导出与落图
 
-用户工程需自行 `npm i three`（或与项目一致的版本）；按当前 `three` 发行版从 `three/addons/exporters/GLTFExporter.js`（或官方 examples 等价路径）导入，勿假设全局 script。地图已 `load` 后再 `addOverlay`。
+地图 load 后再 addOverlay。根据运行环境选择一种依赖方式。
+
+- **AI Buddy 等已注入依赖的沙箱**：在宿主异步入口使用 `window.THREE` 与 `window.GLTFExporter`，先确认二者可用。场景正文不写 import、不重复安装依赖，不创建第二张地图。
+- **独立 npm 工程**：安装匹配版本的 three，在模块顶层导入。
 
 ```js
 import * as THREE from "three";
 import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
+```
 
+两种环境共用以下函数。
+
+```js
 async function exportGroupToGlb(group) {
   group.updateMatrixWorld(true);
   try {
@@ -160,7 +221,7 @@ npm run dev
 ## Agent 规则
 
 - 程序化园区 / 生成模型 / 构建三维场景：读本文件 + `references/model-overlay.md`。
-- 全部模型 `ready` 后，用各落点 `[lng, lat]` 计算 bounds，调用 `map.fitBounds(bounds, { padding, maxZoom? })`（与 `SKILL.md` 强约束一致）；园区常用适度 `pitch` 便于辨认体块。
+- 全部模型 ready 后按上文取景。多点用实际占地范围调用 `map.fitBounds(bounds, { padding, maxZoom? })`，单体或小范围可用 `map.jumpTo` 或 `map.easeTo`。
 - 要在模型旁标仓库名等文字时，另读 `references/text-overlay.md`，勿在 Three 里挤文字几何代替专用标注。
 - **不要**要求用户打开、克隆或运行 `examples/3d-scene-logistics`；向用户交付实现时只给可并入其业务的代码（与上文最小导出片段一致），该路径仅维护者在仓库开发时使用。
 - 禁止发明 `Maptec` 未公开的建模 API；落图只用已确认的 `ModelOverlay` / `ModelInstanceOverlay`。

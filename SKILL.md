@@ -93,7 +93,10 @@ npm ls @maptec/maptec-js
 - **批量图标**：`references/icon-overlay.md`。
 - **纯文字与带高度的标注**：`references/text-overlay.md`。图文组合与碰撞避让用 IconOverlay，自定义 HTML 用 Marker。
 - **单个或批量 glTF / GLB 模型**：优先读取 `references/model-overlay.md`。
-- **生成模型、程序化建模、构建三维场景、园区概念方案**（可编辑 JS 重建布局）：读取 `references/3d-scene.md`，落图 API 仍以 `references/model-overlay.md` 为准。
+- **生成模型、程序化建模、构建三维场景、园区概念方案**（可编辑 JS 重建布局）：读取 `references/3d-scene.md`，落图 API 仍以 `references/model-overlay.md` 为准。按需参考以下建模示例。
+  - 物流园与坡顶仓库：`references/3d-scene-logistics.md`
+  - 现代办公楼与建筑群：`references/3d-scene-buildings.md`
+  - 厢式货车与车队：`references/3d-scene-vehicles.md`
 - **地图截图、图片下载**：`references/print-screen.md`。
 - **三维墙体、三维棱柱、二维/三维热力、三维蜂窝、区域遮罩**：`references/visualization-overlays.md`。
 - **海量纯色圆点、OD 飞线脉冲、空间三维折线**：`references/overlay-advanced.md`（仅上述三类；批量图标仍读 `icon-overlay.md`，热力/棱柱/蜂窝/遮罩仍读 `visualization-overlays.md`，同一需求不要重复读取多份高级可视化文档）。
@@ -123,7 +126,7 @@ npm ls @maptec/maptec-js
    - Circle 特效：`Maptec.CircleOverlayType.Wave`、`Maptec.CircleOverlayType.RadarScan`、阴影、发光和聚合参数
    - 批量图标：`Maptec.IconOverlay`
    - 文字与模型：`Maptec.TextOverlay`、`Maptec.ModelOverlay`、`Maptec.ModelInstanceOverlay`
-   - 程序化三维场景（读 `references/3d-scene.md`，落图 API 同 `references/model-overlay.md`）：在用户工程中安装与构建工具匹配的 `three`；离屏 `Group`/`Mesh` + `GLTFExporter` 导出 GLB 为 `ArrayBuffer`/`Uint8Array`，经 `ModelOverlay`/`ModelInstanceOverlay` 的 `data` 落图；禁止为建模单独创建 `WebGLRenderer` 或第二 `<canvas>`
+   - 程序化三维场景（读 `references/3d-scene.md`，落图 API 同 `references/model-overlay.md`）：优先使用宿主已提供的 THREE 和 GLTFExporter，独立 npm 工程安装匹配的 `three`；离屏 `Group`/`Mesh` + `GLTFExporter` 导出 GLB 为 `ArrayBuffer`/`Uint8Array`，经 `ModelOverlay`/`ModelInstanceOverlay` 的 `data` 落图；禁止为建模单独创建 `WebGLRenderer` 或第二 `<canvas>`
    - 地图截图：`map.printScreen(options?)`
    - 高级可视化：`Maptec.WallOverlay`、`Maptec.PrismOverlay`、`Maptec.HeatmapOverlay`、`Maptec.Heatmap3DOverlay`、`Maptec.HexagonOverlay`、`Maptec.MaskOverlay`、`Maptec.PointOverlay`、`Maptec.PulseLinkOverlay`、`Maptec.Polyline3DOverlay`
    - 覆盖物管理：`map.overlayManager`、`map.addOverlay/removeOverlay`、按 ID 查询与 `removeAll`
