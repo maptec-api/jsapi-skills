@@ -1,6 +1,6 @@
 {
   "name": "@maptec/jsapi-skills",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Maptec JSAPI Agent Skill package",
   "type": "module",
   "bin": {
